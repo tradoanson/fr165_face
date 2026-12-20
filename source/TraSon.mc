@@ -27,9 +27,9 @@ class TraSonView extends WatchUi.WatchFace {
  }
  function value(id) {
  try {
+ if(id==1){return System.getSystemStats().battery.format("%.0f")+"%";}
  var info=ActivityMonitor.getInfo();
  if(id==0){var it=ActivityMonitor.getHeartRateHistory(1,true);var hr=it.next();if(hr!=null && hr.heartRate!=null && hr.heartRate>0){return hr.heartRate.toString();}}
- if(id==1){return System.getSystemStats().battery.format("%.0f")+"%";}
  if(id==2 && Weather has :getCurrentConditions){var w=Weather.getCurrentConditions();if(w!=null && w.temperature!=null){return w.temperature.toString()+"°";}}
  if(id==3 && info.steps!=null){return info.steps.toString();}
  if(id==4 && SensorHistory has :getBodyBatteryHistory){var b=SensorHistory.getBodyBatteryHistory({:period=>1});var s=b.next();if(s!=null && s.data!=null){return s.data.toString();}}
@@ -43,7 +43,7 @@ class TraSonView extends WatchUi.WatchFace {
  var now=Time.now();var t=Gregorian.info(now,Time.FORMAT_SHORT);
  var clock=t.hour.format("%02d")+":"+t.min.format("%02d");
  var date=t.day.format("%02d")+"/"+t.month.format("%02d")+"/"+t.year.toString();
- if(sleeping){var shift=(t.min%3-1)*5;txt(dc,195+shift,165,Graphics.FONT_TINY,date,0x555555);txt(dc,195+shift,205,Graphics.FONT_NUMBER_MEDIUM,clock,0x777777);txt(dc,195+shift,245,Graphics.FONT_TINY,value(1),0x555555);return;}
+ if(sleeping){var shift=(t.min%3-1)*5; var dy=((t.min/3).toNumber()%3-1)*5;txt(dc,195+shift,165+dy,Graphics.FONT_TINY,date,0x555555);txt(dc,195+shift,205+dy,Graphics.FONT_NUMBER_MEDIUM,clock,0x777777);txt(dc,195+shift,245+dy,Graphics.FONT_TINY,value(1),0x555555);return;}
  var c=prop("textColor",0xffffff);var h=prop("handColor",0xffffff);
  if(prop("ticks",true)){for(var i=0;i<60;i+=1){line(dc,195,195,i%5==0?165:173,181,i*6*Math.PI/180,c,i%5==0?3:1);}}
  var days=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"];
