@@ -4,6 +4,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+$SdkPath = (Resolve-Path -LiteralPath $SdkPath).Path
 $compiler = Join-Path $SdkPath 'bin\monkeyc.bat'
 if (!(Test-Path -LiteralPath $compiler -PathType Leaf)) { throw "Connect IQ compiler not found: $compiler" }
 if (!(Test-Path -LiteralPath $DeveloperKey -PathType Leaf)) { throw "Developer key not found" }
