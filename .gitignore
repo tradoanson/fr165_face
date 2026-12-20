@@ -3,3 +3,6 @@ bin/
 *.iq
 *.der
 *.pem
+build/
+__pycache__/
+*.pyc
