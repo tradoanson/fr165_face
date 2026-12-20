@@ -1,0 +1,3 @@
+# SDK CI
+
+Manual-only compile workflow requires a dedicated isolated Linux runner labelled fr165-sdk, official Garmin SDK and FR165 profile, CONNECT_IQ_HOME, Java and OpenSSL. Do not attach a general-purpose personal machine to this public repository. Never run untrusted PR code on the runner. No runner has been provisioned. The temporary RSA signing key is for compilation testing only, not release updates. Official SDK license and installation: https://developer.garmin.com/connect-iq/sdk/ . Third-party SDK installers are not adopted until their provenance and device data are reviewed. No compile pass is claimed.
