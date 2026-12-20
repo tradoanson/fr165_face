@@ -1,0 +1,28 @@
+name: Official SDK compile
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: [self-hosted, linux, fr165-sdk]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile with temporary test key
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${CONNECT_IQ_HOME:?Install official SDK and configure CONNECT_IQ_HOME}"
+          key="$(mktemp)"
+          trap 'rm -f "$key"' EXIT
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 | openssl pkcs8 -topk8 -outform DER -nocrypt -out "$key"
+          bash scripts/build.sh "$CONNECT_IQ_HOME" "$key"
+          git rev-parse HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FR165-test-build
+          path: build/TraSon_FR165.prg
+          if-no-files-found: error
