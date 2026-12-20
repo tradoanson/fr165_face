@@ -28,14 +28,11 @@ class TraSonView extends WatchUi.WatchFace {
  function value(id) {
  try {
  if(id==1){return System.getSystemStats().battery.format("%.0f")+"%";}
- var info=ActivityMonitor.getInfo();
  if(id==0){var it=ActivityMonitor.getHeartRateHistory(1,true);var hr=it.next();if(hr!=null && hr.heartRate!=null && hr.heartRate>0){return hr.heartRate.toString();}}
  if(id==2 && Weather has :getCurrentConditions){var w=Weather.getCurrentConditions();if(w!=null && w.temperature!=null){return w.temperature.toString()+"°";}}
- if(id==3 && info.steps!=null){return info.steps.toString();}
  if(id==4 && SensorHistory has :getBodyBatteryHistory){var b=SensorHistory.getBodyBatteryHistory({:period=>1});var s=b.next();if(s!=null && s.data!=null){return s.data.toString();}}
- if(id==6 && info.calories!=null){return info.calories.toString();}
- if(id==7 && info.distance!=null){return (info.distance/100000.0).format("%.1f")+" km";}
  if(id==8 && SensorHistory has :getStressHistory){var st=SensorHistory.getStressHistory({:period=>1});var ss=st.next();if(ss!=null && ss.data!=null){return ss.data.toString();}}
+ if(id==3 || id==6 || id==7){var info=ActivityMonitor.getInfo();if(info!=null){if(id==3 && info.steps!=null){return info.steps.toString();}if(id==6 && info.calories!=null){return info.calories.toString();}if(id==7 && info.distance!=null){return (info.distance/100000.0).format("%.1f")+" km";}}}
  } catch(e) {} return "--";
  }
  function onUpdate(dc) {
